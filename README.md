@@ -2,9 +2,33 @@
 
 Fast, pixel-faithful restoration of degraded grayscale inspection images affected by speckle noise, additive Gaussian noise, blur/downsampling, and 2x spatial-resolution loss.
 
+![Arkane-o7 grain-gradient visual identity](submission/assets/brand-gradient-dark-v1.png)
+
+> Original Arkane-o7 visual identity. No explanatory visual from the supplied problem deck is reused.
+
+## Visual identity
+
+The Round-1 deck uses a two-background brand system: a dark indigo-violet-coral grain gradient for thesis slides and a light pearl-lavender-coral companion for evidence slides. The supplied KLA deck contributes only the official organizer wordmark and inherited text structure—not its photographs, charts, example images, diagrams, or icons.
+
 This repository is the Round-1 implementation package for the KLA SemiCon AI Hackathon problem statement. It contains a runnable bicubic reference baseline, a lightweight NAFNet-inspired x2 restoration model, training code, dataset auditing, metric utilities, and the standalone inference entry point that will later load the selected trained checkpoint.
 
 > **Current status:** the software scaffold and bicubic baseline are runnable. Challenge-trained weights and benchmark scores are deliberately not claimed until the paired KLA dataset is available and evaluated on a source-held-out split.
+
+## Round-1 target
+
+**Submission deadline:** 16 August 2026
+
+**Expert evaluation:** 17–26 August 2026
+
+**Goal:** earn a place among the Top 30 teams.
+
+| Evaluation criterion | What this submission makes reviewable |
+|---|---|
+| Innovation | Random-order degradation replay, range-safe inputs, and source-held-out validation built around the challenge's OOD risk. |
+| Technical approach | A compact NAF-style residual network that jointly denoises and reconstructs 2x spatial detail. |
+| Feasibility | A runnable CPU bicubic path today, a standalone model path, tests, deterministic demo data, and no runtime downloads. |
+| Impact | Fidelity-first restoration: the design avoids adversarial objectives that could invent semiconductor inspection evidence. |
+| Scalability | 214,756 parameters, one grayscale channel, low-resolution feature processing, AMP-ready CUDA inference, and batchable directory I/O. |
 
 ## Why this design
 
@@ -36,8 +60,10 @@ restoration/degradation.py  Random-order synthetic degradation replay
 restoration/losses.py       Charbonnier, MS-SSIM and gradient losses
 restoration/io.py           Range-safe grayscale image loading and saving
 scripts/audit_dataset.py    Pair, dimension, dtype and intensity-range audit
+scripts/create_demo_pair.py Deterministic synthetic smoke-test pair generator
 tests/                      Smoke and shape-contract tests
 submission/                 Round-1 deck and later PDF export
+docs/                       Submission checklist and two-minute video script
 ```
 
 ## Installation
@@ -83,7 +109,27 @@ python scripts/audit_dataset.py --data-root data/train --report audit.json
 
 The audit checks pair coverage, image shapes, scale factors, dtypes, intensity percentiles, and the fraction of degraded values outside `[0, 1]`.
 
-## Run the Round-1 baseline
+## Run the verified demo
+
+Generate a deterministic, synthetic semiconductor-inspired pair and run the complete directory-to-directory path:
+
+```bash
+python scripts/create_demo_pair.py
+python evaluate.py \
+  --input_dir examples/demo/input \
+  --output_dir examples/demo/output \
+  --method bicubic \
+  --bit-depth 8 \
+  --report examples/demo/benchmark.json
+```
+
+The images below are a **synthetic I/O smoke test**, not KLA data and not evidence of learned-model quality. The bicubic output intentionally remains noisy; it proves that the evaluation contract works before the official paired dataset is released.
+
+| Degraded LR input | Bicubic x2 baseline | Synthetic clean target |
+|---|---|---|
+| ![Synthetic degraded low-resolution input](examples/demo/input/demo_degraded.png) | ![Bicubic x2 smoke-test output](examples/demo/output/demo_degraded.png) | ![Synthetic clean high-resolution target](examples/demo/ground_truth/demo_degraded.png) |
+
+## Run on your own images
 
 Place grayscale PNG/TIFF images in `examples/input`, then run:
 
@@ -159,7 +205,10 @@ PSNR uses `data_range=1.0`. SSIM settings and any border shaving must be aligned
 ## Round-1 deliverables
 
 - Public GitHub repository with a runnable baseline and model scaffold.
-- Nine-slide idea deck in `submission/`.
+- Visually polished nine-slide idea deck: [`submission/Arkane-o7_KLA_PS01.pptx`](submission/Arkane-o7_KLA_PS01.pptx).
+- Portal-ready PDF export: [`submission/Arkane-o7_KLA_PS01.pdf`](submission/Arkane-o7_KLA_PS01.pdf).
+- Two-minute recording plan: [`docs/demo-video-script.md`](docs/demo-video-script.md).
+- Final portal checklist: [`docs/round1-submission-checklist.md`](docs/round1-submission-checklist.md).
 - Transparent status: no fabricated challenge metrics, hardware claims, or trained weights.
 
 ## References

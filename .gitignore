@@ -14,6 +14,7 @@ runs/
 checkpoints/
 data/
 tmp/
+~$*.pptx
 *.log
 *.pptx.inspect.ndjson
 
@@ -24,3 +25,4 @@ examples/output/*
 !examples/output/.gitkeep
 restored_outputs/*
 !restored_outputs/.gitkeep
+examples/demo/benchmark.json
