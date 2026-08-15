@@ -1,0 +1,16 @@
+seed: 42
+scale: 2
+model:
+  width: 48
+  blocks: 12
+training:
+  lr_patch_size: 96
+  batch_size: 8
+  epochs: 100
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  num_workers: 4
+loss:
+  charbonnier: 1.0
+  ms_ssim: 0.2
+  edge: 0.05

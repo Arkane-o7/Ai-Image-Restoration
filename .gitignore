@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+.idea/
+.vscode/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+runs/
+checkpoints/
+data/
+tmp/
+*.log
+*.pptx.inspect.ndjson
+
+# Keep placeholders, but do not commit private challenge data.
+examples/input/*
+!examples/input/.gitkeep
+examples/output/*
+!examples/output/.gitkeep
+restored_outputs/*
+!restored_outputs/.gitkeep
