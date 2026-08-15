@@ -2,9 +2,13 @@
 
 Fast, pixel-faithful restoration of degraded grayscale inspection images affected by speckle noise, additive Gaussian noise, blur/downsampling, and 2x spatial-resolution loss.
 
-![Concept illustration: degraded semiconductor inspection signal transitioning into a crisp restored pattern](submission/assets/restoration-concept-v2.png)
+![Arkane-o7 grain-gradient visual identity](submission/assets/brand-gradient-dark-v1.png)
 
-> Concept illustration only—not a model result or benchmark comparison.
+> Original Arkane-o7 visual identity. No explanatory visual from the supplied problem deck is reused.
+
+## Visual identity
+
+The Round-1 deck uses a two-background brand system: a dark indigo-violet-coral grain gradient for thesis slides and a light pearl-lavender-coral companion for evidence slides. The supplied KLA deck contributes only the official organizer wordmark and inherited text structure—not its photographs, charts, example images, diagrams, or icons.
 
 This repository is the Round-1 implementation package for the KLA SemiCon AI Hackathon problem statement. It contains a runnable bicubic reference baseline, a lightweight NAFNet-inspired x2 restoration model, training code, dataset auditing, metric utilities, and the standalone inference entry point that will later load the selected trained checkpoint.
 
