@@ -36,7 +36,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def bicubic_x2(image: np.ndarray) -> np.ndarray:
-    pil_image = Image.fromarray(np.asarray(image, dtype=np.float32), mode="F")
+    pil_image = Image.fromarray(np.asarray(image, dtype=np.float32))
     restored = pil_image.resize(
         (image.shape[1] * 2, image.shape[0] * 2), resample=Image.Resampling.BICUBIC
     )
