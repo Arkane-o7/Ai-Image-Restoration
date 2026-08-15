@@ -2,6 +2,10 @@
 
 Fast, pixel-faithful restoration of degraded grayscale inspection images affected by speckle noise, additive Gaussian noise, blur/downsampling, and 2x spatial-resolution loss.
 
+![Concept illustration: degraded semiconductor inspection signal transitioning into a crisp restored pattern](submission/assets/restoration-concept-v2.png)
+
+> Concept illustration only—not a model result or benchmark comparison.
+
 This repository is the Round-1 implementation package for the KLA SemiCon AI Hackathon problem statement. It contains a runnable bicubic reference baseline, a lightweight NAFNet-inspired x2 restoration model, training code, dataset auditing, metric utilities, and the standalone inference entry point that will later load the selected trained checkpoint.
 
 > **Current status:** the software scaffold and bicubic baseline are runnable. Challenge-trained weights and benchmark scores are deliberately not claimed until the paired KLA dataset is available and evaluated on a source-held-out split.
@@ -159,7 +163,7 @@ PSNR uses `data_range=1.0`. SSIM settings and any border shaving must be aligned
 ## Round-1 deliverables
 
 - Public GitHub repository with a runnable baseline and model scaffold.
-- Nine-slide idea deck in `submission/`.
+- Visually polished nine-slide idea deck: [`submission/Arkane-o7_KLA_PS01_v2.pptx`](submission/Arkane-o7_KLA_PS01_v2.pptx).
 - Transparent status: no fabricated challenge metrics, hardware claims, or trained weights.
 
 ## References
